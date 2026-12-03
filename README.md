@@ -1,27 +1,54 @@
-# NetflixAngularTmdbApi
+# Netflix Clone with Angular and TMDB
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.2.3.
+A Netflix-style movie browsing interface built with **Angular 17**, using data from [The Movie Database (TMDB)](https://www.themoviedb.org/) API.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Sign in with Google (Google Identity Services)
+- Hero banner with an autoplaying YouTube trailer
+- Movie and TV carousels: popular, top rated, now playing, upcoming and more
+- Hover cards showing title, overview and average rating
+- Lazy-loaded browse module
 
-## Code scaffolding
+## Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 17 (standalone components, server-side rendering with `@angular/ssr`)
+- RxJS and `HttpClient`
+- Swiper for carousels
+- Tailwind CSS and SCSS
+- Express (SSR server)
 
-## Build
+## Project Structure
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+src/app/
+├── core/components/   # header and banner
+├── pages/             # login and browse
+└── shared/            # carousel, pipes, services, models
+```
 
-## Running unit tests
+## Getting Started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Prerequisites
 
-## Running end-to-end tests
+- Node.js 18 and npm
+- A TMDB API read access token
+- A Google OAuth client ID
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Configuration
 
-## Further help
+- TMDB token: `src/app/shared/services/movie.service.ts`
+- Google client ID: `src/app/pages/login/login-page/login-page.component.ts`
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Run
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:4200`.
+
+## Disclaimer
+
+This is a learning project and is not affiliated with Netflix. This product uses the TMDB API but is not endorsed or certified by TMDB.
